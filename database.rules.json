@@ -1,0 +1,27 @@
+{
+  "//": "REGLAS DE REALTIME DATABASE — proyecto queen-elizabeth-i",
+  "// 1": "Hoy esta base de datos está ABIERTA. El quiz escribe y lee con",
+  "// 2": "peticiones REST sin clave ni login, y eso solo funciona si las",
+  "// 3": "reglas permiten todo a todo el mundo. Con la URL, que está a la",
+  "// 4": "vista en el código de la página, cualquiera puede descargar la",
+  "// 5": "base entera o borrarla con un solo comando.",
+  "// 6": "",
+  "// 7": "Estas reglas cierran la raíz y solo dejan tocar los nodos con el",
+  "// 8": "nombre exacto que usa el quiz: quiz_CODIGO_loquesea. Así ya no se",
+  "// 9": "puede volcar ni vaciar la base de datos completa, ni ensuciarla",
+  "// 10": "con nodos inventados.",
+  "// 11": "",
+  "// 12": "Lo que NO arreglan: el quiz no tiene cuentas, así que quien",
+  "// 13": "conozca un código de sala de 4 letras puede leer y escribir en",
+  "// 14": "esa sala. Es inherente al diseño. Las salas duran una partida.",
+
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "$nodo": {
+      ".read":  "$nodo.matches(/^quiz_[A-Z0-9]{4}_[a-zA-Z0-9_]+$/)",
+      ".write": "$nodo.matches(/^quiz_[A-Z0-9]{4}_[a-zA-Z0-9_]+$/)"
+    }
+  }
+}
