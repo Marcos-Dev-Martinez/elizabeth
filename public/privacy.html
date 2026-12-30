@@ -6,13 +6,14 @@
 <meta name="description" content="Privacy Policy and Legal Notice for the Elizabeth I educational site and its multiplayer quiz.">
 <meta name="robots" content="noindex, follow">
 <title>Privacy &amp; Legal — Elizabeth I</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#8B6914;
+  --gold:#C9A84C;--gold-light:#E8C97A;--gold-dim:#A8842A;
   --dark:#0A0804;--dark2:#110E07;
-  --parchment:#F5E6C8;--text:#D4B896;--text-dim:#8A7560;
+  --parchment:#F5E6C8;--text:#D4B896;--text-dim:#A08B72;
 }
 html{scroll-behavior:smooth;}
 body{font-family:'Crimson Text',serif;background:var(--dark);color:var(--text);line-height:1.75;}
@@ -65,7 +66,7 @@ footer a:hover{color:var(--parchment);}
 <div class="hero">
   <p class="label">Legal</p>
   <h1>Privacy Policy &amp; Legal Notice</h1>
-  <p>Last updated: August 2026 &middot; GDPR (EU) 2016/679 and Spanish Law 34/2002 (LSSI-CE)</p>
+  <p>Last updated: December 2026 &middot; GDPR (EU) 2016/679 and Spanish Law 34/2002 (LSSI-CE)</p>
 </div>
 
 <main id="content">
@@ -92,30 +93,31 @@ footer a:hover{color:var(--parchment);}
     <p><strong>Browsing the site collects nothing.</strong> There are no cookies, no analytics, no tracking pixels and no advertising. There is no account and no login.</p>
 
     <h3>If you join the quiz</h3>
-    <p>When you enter a room code and a name, the following is stored while the game runs:</p>
+    <p>When you enter a room code and a nickname, the following is stored while the game runs:</p>
     <ul>
-      <li><strong>The name you type</strong> (up to 18 characters).</li>
-      <li><strong>The answers you choose</strong> and how long you took.</li>
+      <li><strong>The nickname you type</strong> (up to 18 characters) and the time you joined.</li>
+      <li><strong>The answers you choose</strong> and when you sent them.</li>
       <li><strong>Your score</strong> for that game.</li>
     </ul>
     <div class="note">
       <strong>Use a nickname, not your full name.</strong> Whatever you type is shown on the host's screen and to the other players in the room. There is no need to identify yourself to play.
     </div>
     <p>This data lives in a <strong>Firebase Realtime Database</strong> (Google Ireland Limited) under a key tied to the room code. It is <strong>not linked to any account</strong> and is not used for anything beyond running the game.</p>
+    <p style="margin-top:.75rem">Your own browser keeps two small notes, which are never sent anywhere: the <strong>player's</strong> remembers the current game, so that reloading the page does not kick you out, and forgets it when you close the tab; the <strong>host's</strong> remembers the codes of the rooms opened on that device, to make sure they get deleted.</p>
   </div>
 
   <div class="card">
     <h2>3. Legal basis, retention and recipients</h2>
     <p><strong>Legal basis:</strong> your consent (Art. 6.1.a GDPR), given when you choose to join a room and type a name. Playing is entirely voluntary.</p>
-    <p style="margin-top:.75rem"><strong>Retention:</strong> quiz data belongs to a single game session and stops being used once the game ends. It is deleted when the host resets or starts a new round, and rooms are not reused.</p>
+    <p style="margin-top:.75rem"><strong>Retention:</strong> quiz data lasts as long as the game. The answers to each question are deleted when the next one starts, and the whole room &mdash; nicknames, answers and scores &mdash; is deleted 90 seconds after the final ranking or when the host closes the page, whichever comes first. Every game uses a new room. If the host's device switches off or loses its connection in the middle of a game, the room is deleted the next time the quiz is opened on that device, once three hours have passed.</p>
     <p style="margin-top:.75rem"><strong>Recipients:</strong> data is not sold, shared or transferred to third parties. Hosting and the database are provided by <strong>Google</strong> as a data processor (Art. 28 GDPR), which may process data outside the European Economic Area under the <strong>Standard Contractual Clauses</strong> (Art. 46.2.c GDPR).</p>
-    <p style="margin-top:.75rem"><strong>Fonts:</strong> typefaces are loaded from Google Fonts, which means your browser connects to Google servers and they receive your IP address. No cookies are set by this.</p>
+    <p style="margin-top:.75rem"><strong>Fonts:</strong> typefaces are served from this site, so your browser does not connect to Google Fonts.</p>
   </div>
 
   <div class="card">
     <h2>4. Minors</h2>
     <p>This is a school project and will mostly be used by students. Under <strong>Article 7 of Spanish Organic Law 3/2018 (LOPDGDD)</strong>, processing the data of children under <strong>14</strong> on the basis of consent requires authorisation from a parent or guardian.</p>
-    <p style="margin-top:.75rem">Because of that, players are asked to use a nickname rather than their real name. If you are a parent or teacher and want a name removed, write to the email above and it will be deleted straight away.</p>
+    <p style="margin-top:.75rem">Because of that, the join screen asks for a nickname and not a real name. If you are a parent or teacher and want a name removed, write to the email above and it will be deleted straight away.</p>
   </div>
 
   <div class="card">
@@ -135,7 +137,7 @@ footer a:hover{color:var(--parchment);}
   </div>
 
   <div class="updated">
-    <strong>Privacy Policy &amp; Legal Notice</strong> &middot; Version 1.0 &middot; August 2026
+    <strong>Privacy Policy &amp; Legal Notice</strong> &middot; Version 1.1 &middot; December 2026
   </div>
 
 </main>

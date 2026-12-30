@@ -43,20 +43,27 @@ condición dice que sólo se puede leer o escribir si el nombre del nodo encaja
 con el patrón `quiz_CODIGO_loquesea`. Así no se puede volcar la base completa
 (la raíz sigue cerrada), ni vaciarla, ni ensuciarla con nodos inventados.
 
-## Ojo con el `{3,8}`
+## El `{3,8}`
 
-El código de sala se genera así:
+Los códigos de sala tienen siempre 4 caracteres. El patrón acepta de 3 a 8 para
+dejar margen si algún día se alargan.
 
-```js
-Math.random().toString(36).substring(2, 6)
-```
+## Qué se guarda y cuándo se borra
 
-Eso **no siempre da 4 caracteres**. `Math.random()` puede devolver un número que
-en base 36 salga más corto, y entonces el código tiene 3. Con el patrón antiguo
-`{4}`, esas salas quedaban bloqueadas sin que nadie entendiera por qué: el quiz
-simplemente no funcionaba de vez en cuando.
+| Nodo | Qué lleva |
+|---|---|
+| `quiz_CODIGO_status` | En qué momento va la partida |
+| `quiz_CODIGO_players` | `{ id: { name, joined } }` |
+| `quiz_CODIGO_scores` | `{ id: { name, total, last } }` |
+| `quiz_CODIGO_answers_0` … `_14` | `{ id: { a, at } }` |
 
-`{3,8}` acepta de 3 a 8 caracteres y deja margen si algún día alargas el código.
+La clave es un id al azar, no el nombre. `at` y `joined` los pone el servidor.
+
+- Las respuestas de una pregunta se borran al empezar la siguiente.
+- La sala entera se borra 90 segundos después del ranking final, al pulsar
+  «Play Again» o al cerrar la pantalla del anfitrión.
+- Si el ordenador se apaga a mitad de partida, se borra la próxima vez que se
+  abra el quiz en ese mismo navegador, pasadas tres horas.
 
 ## Lo que estas reglas NO arreglan
 
